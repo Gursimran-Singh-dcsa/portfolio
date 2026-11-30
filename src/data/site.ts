@@ -65,6 +65,8 @@ export type Project = {
 	desktop?: string;
 	mobile?: string;
 	badge?: string;
+	/** An external page that features or credits this project. */
+	mention?: { text: string; href: string };
 };
 
 export const products: Project[] = [
@@ -177,6 +179,7 @@ export const projects: Project[] = [
 		role: 'Full Stack Developer',
 		tech: ['Next.js', 'Tailwind CSS', 'SEO'],
 		url: 'https://movematerelocations.co.nz',
+		mention: { text: 'SEO work featured in PNG Software\'s case study', href: 'https://pngsoftware.in/blog/why-continuous-seo-matters/' },
 		desktop: '/projects/movemate-desktop.jpg',
 		mobile: '/projects/movemate-mobile.jpg',
 	},

@@ -53,6 +53,12 @@ That structure matters. A page that exists only for "hamilton furniture movers" 
 
 I can't tell you which single change did it, and I'd be suspicious of anyone who claims they can. SEO depends on many signals at once. What I can say is that the result came after we added the blog with dedicated location pages and began posting on social media, and that the combination moved a keyword that looked out of reach.
 
+## Update, November 2026: what happened when the SEO stopped
+
+Ranking on page 1 was not the end of the story. After the results came in, the client paused the SEO work. Their daily Google clicks kept climbing for a week or two, then slid steadily until some days brought fewer than 10 clicks, lower than where we started. Within two weeks of restarting, clicks were back to about 40 a day and still climbing.
+
+The lesson is that a ranking is a position you hold, not something you buy once. I wrote up the numbers and what I took from them in [Why SEO Is Never Done: A Client Paused and Clicks Fell](/blog/why-seo-is-never-done-client-paused-clicks-fell/), and PNG Software published the client-facing version, [Why SEO is never "done"](https://pngsoftware.in/blog/why-continuous-seo-matters/).
+
 ## Pointers if you're facing the same problem
 
 These are general lessons from this project, not a full list of everything we did.

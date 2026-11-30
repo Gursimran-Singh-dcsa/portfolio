@@ -75,6 +75,11 @@ export const Projects = ({ id = 'work', kicker = 'Selected work', title = "Thing
 										</li>
 									))}
 								</ul>
+								{p.mention && (
+									<Button href={p.mention.href} external variant="link" size="link" className="mt-1 block justify-start text-left">
+										{p.mention.text} <Icon name="external" className="inline h-4 w-4" />
+									</Button>
+								)}
 								{p.url && (
 									<Button href={p.url} external variant="link" size="link" className="mt-3 justify-start">
 										Visit website <Icon name="external" className="h-4 w-4" />
