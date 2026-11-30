@@ -4,7 +4,7 @@ date: 2026-09-01
 summary: A customer's AWS bill was USD 2,400 a month. We merged 13 load balancers into one, ended EKS extended support and cut it to about USD 800 a month.
 tags: AWS, Kubernetes, EKS, cost optimization, DevOps
 cover: /blog/covers/reduce-aws-kubernetes-cost-2400-to-800.png
-coverAlt: Cover image for the post How We Cut a Customer's AWS Bill from $2,400 to $800 a month
+coverAlt: Before and after diagram: 13 load balancers at about 2,400 dollars a month reduced to 1 load balancer at about 800 dollars a month
 ---
 
 A customer asked my company to review what they were paying to run their deployments. The bill was about **USD 2,400 a month**. After we reorganised the setup, it came down to about **USD 800 a month**, roughly **two-thirds less**, with the same applications running.

@@ -4,7 +4,7 @@ date: 2026-11-10
 summary: Why I built GadgetSimplify, a gadget explainer site with a buying verdict on every review, and how Claude Code helped me ship it in under two hours.
 tags: Claude Code, gadget buying guide, Next.js, Cloudflare, side project
 cover: /blog/covers/building-gadgetsimplify-with-claude-code.png
-coverAlt: Cover image for the post How I Built GadgetSimplify with Claude Code in 2 Hours
+coverAlt: GadgetSimplify, the gadget explainer site, shown on desktop and phone with the headline Technology, Simplified
 ---
 
 "Which phone should I buy?"

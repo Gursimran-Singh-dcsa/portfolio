@@ -4,7 +4,7 @@ date: 2026-11-10
 summary: How I used Claude Code to take a customer's React app from zero unit tests to 1,676, with Vitest, MSW and React Testing Library, and 92% statement coverage.
 tags: AI, unit testing, React, Vitest, Claude Code
 cover: /blog/covers/unit-testing-react-app-with-ai-claude-code.png
-coverAlt: Cover image for the post Unit Testing a React App with AI, from zero tests to 1,676
+coverAlt: Unit test coverage results: statements 92.5%, branches 85.4%, functions 92.3%, lines 95.5%, with 1,676 tests across 98 test files
 ---
 
 One of my company's customers had a multi-step React 19 application with **no unit tests at all**. I used Claude Code to take it from zero to **1,676 tests across 98 test files**, with every coverage metric above 80% and **no application source code changed** to make a test pass.

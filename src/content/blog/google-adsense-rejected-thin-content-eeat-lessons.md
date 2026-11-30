@@ -4,7 +4,7 @@ date: 2026-04-01
 summary: Google AdSense rejected my site Pharmacist Notes for thin content. Here is what I found about E-E-A-T, indexing, AI content and sources, and how I'm fixing it.
 tags: Google AdSense, E-E-A-T, thin content, SEO, blogging
 cover: /blog/covers/google-adsense-rejected-thin-content-eeat-lessons.png
-coverAlt: Cover image for the post AdSense Rejected My Site: Thin Content and E-E-A-T Lessons
+coverAlt: The Pharmacist Notes website shown on desktop and phone, the site Google AdSense rejected for thin content
 ---
 
 I built [Pharmacist Notes](https://pharmacistnotes.com), did what I thought was enough research about Google AdSense, applied, and got **rejected**.

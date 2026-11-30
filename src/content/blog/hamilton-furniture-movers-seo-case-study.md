@@ -4,7 +4,7 @@ date: 2026-10-14
 summary: How we got Move Mate Relocations onto page 1 for "hamilton furniture movers", a generic keyword that was also a website name, with a new blog and social posts.
 tags: SEO, local SEO, case study, content marketing, Next.js
 cover: /blog/covers/hamilton-furniture-movers-seo-case-study.png
-coverAlt: Cover image for the SEO case study Hamilton Furniture Movers on Page 1
+coverAlt: The Move Mate Relocations website shown on desktop and phone, the site that reached page 1 for hamilton furniture movers
 ---
 
 A client once asked me for a simple thing: rank on Google for a handful of keywords. One of them was **"hamilton furniture movers"**. After a blog page and a steady run of social media posts, [Move Mate Relocations](https://movematerelocations.co.nz) now appears on the first page of Google for that keyword.
