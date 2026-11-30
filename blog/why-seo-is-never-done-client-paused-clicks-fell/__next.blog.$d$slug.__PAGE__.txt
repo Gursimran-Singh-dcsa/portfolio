@@ -1,0 +1,107 @@
+2:"$Sreact.fragment"
+3:"/_next/static/chunks/21znpy91f83ol.js"
+4:I[39756,["$3"],"default"]
+5:I[37457,["$3"],"default"]
+d:"/_next/static/chunks/18rum9_8y6ydl.js"
+e:I[22016,["$3","$d"],""]
+14:"ViewportBoundary"
+15:I[97367,["$3"],"$14"]
+16:"MetadataBoundary"
+17:I[97367,["$3"],"$16"]
+18:"$Sreact.suspense"
+:HL["/blog/covers/why-seo-is-never-done-client-paused-clicks-fell.png","image",{"fetchPriority":"high"}]
+7:X
+7:C
+8:X
+c:T531,[{"@context":"https://schema.org","@type":"BlogPosting","headline":"Why SEO Is Never Done: A Client Paused and Clicks Fell","description":"Move Mate Relocations paused SEO and daily Google clicks fell from about 70 to under 10. Here is what the Search Console chart showed and what ongoing SEO covers.","datePublished":"2026-11-30","dateModified":"2026-11-30","keywords":"SEO, local SEO, case study, Search Console, ongoing SEO","image":"https://gursimran.in/blog/covers/why-seo-is-never-done-client-paused-clicks-fell.png","wordCount":883,"inLanguage":"en","url":"https://gursimran.in/blog/why-seo-is-never-done-client-paused-clicks-fell/","mainEntityOfPage":"https://gursimran.in/blog/why-seo-is-never-done-client-paused-clicks-fell/","author":{"@type":"Person","name":"Gursimran Singh","url":"https://gursimran.in"},"publisher":{"@type":"Person","name":"Gursimran Singh","url":"https://gursimran.in"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://gursimran.in/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://gursimran.in/blog/"},{"@type":"ListItem","position":3,"name":"Why SEO Is Never Done: A Client Paused and Clicks Fell","item":"https://gursimran.in/blog/why-seo-is-never-done-client-paused-clicks-fell/"}]}]f:T1765,<p>SEO is not a project you finish. When a client paused it after the results came in, <strong>their daily Google clicks peaked near 70, slid to under 10 on some days, and only recovered once the work restarted.</strong> I led the SEO work on that site, <a href="https://movematerelocations.co.nz">Move Mate Relocations</a>, before and after the pause, so I saw the whole curve.</p>
+<p>This post is my take on that chart. The client-facing version was published by my company&#39;s team at PNG Software as <a href="https://pngsoftware.in/blog/why-continuous-seo-matters/">Why SEO is never &quot;done&quot;</a>. The numbers below are read from the client&#39;s Google Search Console chart, so treat them as approximate.</p>
+<h2>Where this started</h2>
+<p>Move Mate is a removals company in New Zealand. In an earlier post I wrote about how <a href="/blog/hamilton-furniture-movers-seo-case-study/">we got it onto page 1 for &quot;hamilton furniture movers&quot;</a>, a generic keyword that was also a website name. That work was a new blog, a page for each location and steady social media posts.</p>
+<p>Once the leads started coming in, the reasonable-sounding question arrived: the site is working, so do we still need SEO?</p>
+<h2>What the chart showed</h2>
+<p>I read the Search Console chart as four phases.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>When</th>
+<th>What happened</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Rising</td>
+<td data-label="When">Late August to end of September</td>
+<td data-label="What happened">We were actively working on the site. Daily clicks climbed from a handful to about 60.</td>
+</tr>
+<tr>
+<td>Declining</td>
+<td data-label="When">October to early November</td>
+<td data-label="What happened">The client paused the work. Clicks kept climbing for a week or two, peaking near 70 a day, then slid steadily.</td>
+</tr>
+<tr>
+<td>The drop</td>
+<td data-label="When">Early to mid November</td>
+<td data-label="What happened">Some days brought fewer than 10 clicks, lower than when we first started. The client came back.</td>
+</tr>
+<tr>
+<td>Rising again</td>
+<td data-label="When">Mid November onwards</td>
+<td data-label="What happened">Within two weeks of restarting, clicks were back to about 40 a day and still climbing.</td>
+</tr>
+</tbody></table></div>
+<h2>The delay is the dangerous part</h2>
+<p>The most useful detail is the delay. After the work stopped, clicks kept rising for a week or two. That is why stopping felt safe: the pages we had improved were still gaining ground on their own momentum.</p>
+<p>By the time the decline was obvious, it had been building for weeks, and the recovery started from a lower point than the peak. If you are watching only this week&#39;s number, you will miss it.</p>
+<h2>Why rankings don&#39;t hold still</h2>
+<p>A page that ranks well today is ranking against today&#39;s competitors, today&#39;s results and today&#39;s version of Google, and all three move.</p>
+<ul>
+<li><strong>Competitors keep working.</strong> Every other mover in the area wants the same searches. When they publish better pages or collect more reviews, someone has to move down.</li>
+<li><strong>Content decays.</strong> Pages lose ground slowly as information ages and newer pages target the same keywords.</li>
+<li><strong>Local signals need feeding.</strong> For a local business, reviews, photos and an up-to-date Google Business Profile all feed how prominent Google thinks you are.</li>
+<li><strong>Sites drift technically.</strong> Plugins update, links break and images grow. Small problems pile up quietly when nobody is checking.</li>
+</ul>
+<h2>What ongoing SEO covered on this site</h2>
+<p>It is not the same task repeated every month. It is a cycle of checking what changed, fixing what slipped and building on what works.</p>
+<ul>
+<li>Technical SEO: important pages crawlable and indexed, a current sitemap, no broken links and passing Core Web Vitals on mobile.</li>
+<li>Keyword research: tracking the searches that bring customers and spotting new ones.</li>
+<li>On-page work: clear titles, descriptions, headings and internal links, with one page per search.</li>
+<li>Location and service pages: a useful page for each area and service, not one generic page.</li>
+<li>Fresh content: updating pages that start to slip and publishing guides people search for.</li>
+<li>Local SEO: an active Google Business Profile, regular posts and photos, and genuine reviews with replies.</li>
+<li>Monitoring: checking Search Console every week so a drop is caught in days, not weeks.</li>
+</ul>
+<h2>If you are thinking of pausing SEO</h2>
+<ul>
+<li><strong>Look at the trend, not this week.</strong> A site that is still climbing may just be riding earlier work.</li>
+<li><strong>Scale back instead of stopping.</strong> A lighter plan of monitoring, technical fixes, reviews and refreshing key pages protects most of what you built.</li>
+<li><strong>Keep watching Search Console.</strong> If clicks or average position slide for more than a couple of weeks, act straight away.</li>
+</ul>
+<h2>FAQ</h2>
+<h3>Can I stop SEO once my site ranks well?</h3>
+<p>You can, but rankings are a position you hold against competitors who are still working. In this case, clicks peaked near 70 a day after the work stopped and then fell below 10 on some days.</p>
+<h3>How long did the decline take to show up?</h3>
+<p>Clicks kept rising for a week or two after the work paused, then slid steadily over the following weeks. That delay is what makes a pause look safe.</p>
+<h3>How fast did traffic recover?</h3>
+<p>Within two weeks of restarting the work, daily clicks were back to about 40 and still climbing, though the recovery started from a lower point than the earlier peak.</p>
+<p>If your site&#39;s traffic has stalled, or you want to protect rankings you already have, <a href="https://gursimran.in/#contact">get in touch</a> or read the <a href="/blog/hamilton-furniture-movers-seo-case-study/">full case study</a>.</p>
+b:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[[["$","main",null,{"className":"mx-auto max-w-3xl px-5 pt-28 pb-16 sm:pt-32 sm:pb-24","children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$c"}}],["$","nav",null,{"aria-label":"Breadcrumb","className":"text-sm text-slate-500","children":[["$","$Le",null,{"href":"/","className":"hover:text-primary","children":"Home"}]," / ",["$","$Le",null,{"href":"/blog/","className":"hover:text-primary","children":"Blog"}]]}],["$","article",null,{"children":[["$","header",null,{"className":"mt-8","children":[["$","p",null,{"className":"text-sm font-medium text-primary","children":[["$","time",null,{"dateTime":"2026-11-30","children":"30 Nov 2026"}]," · ",4," min read"]}],["$","h1",null,{"className":"mt-2 font-display text-3xl font-bold leading-tight text-navy sm:text-5xl","children":"Why SEO Is Never Done: A Client Paused and Clicks Fell"}],["$","p",null,{"className":"mt-4 text-lg text-slate-600","children":["By ",["$","span",null,{"className":"font-medium text-navy","children":"Gursimran Singh"}]]}]]}],["$","img",null,{"src":"/blog/covers/why-seo-is-never-done-client-paused-clicks-fell.png","alt":"Cover image for the post Why SEO Is Never Done, a client paused and Google clicks fell","width":1200,"height":630,"fetchPriority":"high","className":"mt-8 w-full rounded-2xl border border-slate-200 shadow-sm"}],["$","div",null,{"className":"prose prose-lg mt-10 max-w-none prose-headings:font-display prose-headings:text-navy prose-a:text-primary prose-code:text-primary prose-img:rounded-2xl prose-img:border prose-img:border-slate-200 prose-pre:bg-navy prose-pre:text-white [&_pre_code]:bg-transparent [&_pre_code]:text-white","dangerouslySetInnerHTML":{"__html":"$f"}}]]}]]}],"$L10"],["$L11"],"$L12"]}],"p":"$@13","v":null,"s":"$8"}}]]
+9:[["children",{"s":{"n":"slug","t":"d","k":"why-seo-is-never-done-client-paused-clicks-fell","s":[]},"h":65632,"d":{"r":["$","$2","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@a","v":"$7","s":"$8"},"c":"$Qb"}]]
+1:[["children",{"s":"blog","h":131136,"d":{"r":["$","$2","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@6","v":"$7","s":"$8"},"c":"$Q9"}]]
+0:{"t":{"t":{"s":"","h":131088,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L15",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#0b1f3a"}]]}],["$","$L17",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$18",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Why SEO Is Never Done: A Client Paused and Clicks Fell"}],["$","meta","1",{"name":"description","content":"Move Mate Relocations paused SEO and daily Google clicks fell from about 70 to under 10. Here is what the Search Console chart showed and what ongoing SEO covers."}],["$","meta","2",{"name":"application-name","content":"Gursimran Singh"}],["$","link","3",{"rel":"author","href":"https://gursimran.in"}],["$","meta","4",{"name":"author","content":"Gursimran Singh"}],["$","link","5",{"rel":"manifest","href":"/manifest.webmanifest"}],["$","meta","6",{"name":"keywords","content":"SEO,local SEO,case study,Search Console,ongoing SEO"}],["$","meta","7",{"name":"creator","content":"Gursimran Singh"}],["$","meta","8",{"name":"publisher","content":"Gursimran Singh"}],["$","meta","9",{"name":"robots","content":"index, follow"}],["$","meta","10",{"name":"googlebot","content":"index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"}],["$","meta","11",{"name":"category","content":"technology"}],["$","meta","12",{"name":"geo.region","content":"IN-CH"}],["$","meta","13",{"name":"geo.placename","content":"Chandigarh, Ambala"}],["$","meta","14",{"name":"geo.country","content":"IN"}],["$","link","15",{"rel":"canonical","href":"https://gursimran.in/blog/why-seo-is-never-done-client-paused-clicks-fell/"}],["$","link","16",{"rel":"alternate","type":"application/rss+xml","href":"https://gursimran.in/feed.xml"}],["$","meta","17",{"property":"og:title","content":"Why SEO Is Never Done: A Client Paused and Clicks Fell"}],["$","meta","18",{"property":"og:description","content":"Move Mate Relocations paused SEO and daily Google clicks fell from about 70 to under 10. Here is what the Search Console chart showed and what ongoing SEO covers."}],["$","meta","19",{"property":"og:url","content":"https://gursimran.in/blog/why-seo-is-never-done-client-paused-clicks-fell/"}],["$","meta","20",{"property":"og:site_name","content":"Gursimran Singh"}],["$","meta","21",{"property":"og:locale","content":"en_IN"}],["$","meta","22",{"property":"og:image","content":"https://gursimran.in/blog/covers/why-seo-is-never-done-client-paused-clicks-fell.png"}],["$","meta","23",{"property":"og:image:width","content":"1200"}],["$","meta","24",{"property":"og:image:height","content":"630"}],["$","meta","25",{"property":"og:image:alt","content":"Cover image for the post Why SEO Is Never Done, a client paused and Google clicks fell"}],["$","meta","26",{"property":"og:type","content":"article"}],["$","meta","27",{"property":"article:published_time","content":"2026-11-30"}],["$","meta","28",{"property":"article:author","content":"Gursimran Singh"}],["$","meta","29",{"property":"article:tag","content":"SEO"}],["$","meta","30",{"property":"article:tag","content":"local SEO"}],["$","meta","31",{"property":"article:tag","content":"case study"}],["$","meta","32",{"property":"article:tag","content":"Search Console"}],["$","meta","33",{"property":"article:tag","content":"ongoing SEO"}],["$","meta","34",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","35",{"name":"twitter:title","content":"Why SEO Is Never Done: A Client Paused and Clicks Fell"}],["$","meta","36",{"name":"twitter:description","content":"Move Mate Relocations paused SEO and daily Google clicks fell from about 70 to under 10. Here is what the Search Console chart showed and what ongoing SEO covers."}],["$","meta","37",{"name":"twitter:image","content":"https://gursimran.in/blog/covers/why-seo-is-never-done-client-paused-clicks-fell.png"}],["$","meta","38",{"name":"twitter:image:alt","content":"Cover image for the post Why SEO Is Never Done, a client paused and Google clicks fell"}],["$","link","39",{"rel":"icon","href":"/me.ico"}],["$","link","40",{"rel":"apple-touch-icon","href":"/icons/icon-192.png"}],"$L19"]}]}],null]}],null]}],"p":"$@1a","v":null,"s":"$8"}},"a":"$@1b","u":"$@1c","b":"rgVhbXGvOygEOUCWS6rUd"}
+1d:I[75854,["$3","$d"],"Contact"]
+1e:I[97367,["$3"],"OutletBoundary"]
+20:I[27201,["$3"],"IconMark"]
+10:["$","$L1d",null,{}]
+11:["$","script","script-0",{"src":"/_next/static/chunks/18rum9_8y6ydl.js","async":true}]
+12:["$","$L1e",null,{"children":["$","$18",null,{"name":"Next.MetadataOutlet","children":"$@1f"}]}]
+19:["$","$L20","41",{}]
+1c:true
+8:300
+1f:null
+8:C
+1b:0
+a:"$undefined"
+6:"$undefined"
+1a:"$undefined"
+13:"$undefined"
