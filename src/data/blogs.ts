@@ -24,13 +24,16 @@ function parse(file: string): Post {
 		const i = l.indexOf(':');
 		if (i > 0) meta[l.slice(0, i).trim()] = l.slice(i + 1).trim();
 	});
+	// Every post needs one main image: it is the card image and the social-share image.
+	if (!meta.cover) throw new Error(`Blog post "${slug}" has no \`cover:\` in its frontmatter (a main image is required).`);
+	if (!fs.existsSync(path.join(process.cwd(), 'public', meta.cover))) throw new Error(`Blog post "${slug}": cover file public${meta.cover} does not exist.`);
 	return {
 		slug,
 		title: meta.title ?? slug,
 		date: meta.date ?? '',
 		summary: meta.summary ?? '',
 		tags: (meta.tags ?? '').split(',').map((t) => t.trim()).filter(Boolean),
-		cover: meta.cover ?? '/og.png',
+		cover: meta.cover,
 		coverAlt: meta.coverAlt ?? (meta.title ?? slug),
 		body: m ? m[2] : raw,
 		readingMinutes: Math.max(1, Math.round((m ? m[2] : raw).split(/\s+/).length / 200)),

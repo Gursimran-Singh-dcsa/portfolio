@@ -39,7 +39,7 @@ In project cards use mostly "Full Stack Developer" or "Senior Software Engineer"
 Target searches (kept in `seo.keywords` in `src/data/site.ts`): Gursimran Singh, Gursimran Ambala, Gursimran full stack developer, Gursimran Trantor, web developer near me, plus related local/business terms. They're used in the home `<title>`/description, hero and Services copy, `Person` and `ProfessionalService` JSON-LD (`src/app/layout.tsx`, `src/app/page.tsx`). Don't add structured data (e.g. FAQPage) for content that isn't visible on the page. RSS: `/feed.xml`. Sitemap/robots are generated.
 
 ## Adding a blog post
-Create `src/content/blog/<slug>.md` — use the `blog-writer` agent. Every post needs a cover (also the social-share image): `python3 scripts/make-cover.py <slug> "<Title>" "<Tag>"` (needs Pillow), then set `cover:` and `coverAlt:` in the frontmatter. Inline images go in `public/blog/images/` (see `scripts/make-diagrams.py`) and must have descriptive alt text.
+Create `src/content/blog/<slug>.md` — use the `blog-writer` agent. Every post needs one main image (`cover:` + `coverAlt:`), shown on its card and used as the social-share image; the build fails if it is missing. Use a real image when there is one (e.g. a chart or screenshot, letterboxed to 1200x630), otherwise generate one: `python3 scripts/make-cover.py <slug> "<Title>" "<Tag>"` (needs Pillow), then set `cover:` and `coverAlt:` in the frontmatter. Inline images go in `public/blog/images/` (see `scripts/make-diagrams.py`) and must have descriptive alt text.
 
 ## Commands
 `npm run dev` · `npm run build` (static export to `out/`) · `npm run lint` · `npm run deploy`

@@ -4,7 +4,7 @@ date: 2026-11-30
 summary: Move Mate Relocations paused SEO and daily Google clicks fell from about 70 to under 10. Here is what the Search Console chart showed and what ongoing SEO covers.
 tags: SEO, local SEO, case study, Search Console, ongoing SEO
 cover: /blog/covers/why-seo-is-never-done-client-paused-clicks-fell.png
-coverAlt: Cover image for the post Why SEO Is Never Done, a client paused and Google clicks fell
+coverAlt: Google Search Console chart of daily clicks for Move Mate Relocations from late August to late November 2026, rising while SEO is active, falling after it stops and rising again when it restarts
 ---
 
 SEO is not a project you finish. When a client paused it after the results came in, **their daily Google clicks peaked near 70, slid to under 10 on some days, and only recovered once the work restarted.** I led the SEO work on that site, [Move Mate Relocations](https://movematerelocations.co.nz), before and after the pause, so I saw the whole curve.
@@ -20,6 +20,8 @@ Once the leads started coming in, the reasonable-sounding question arrived: the 
 ## What the chart showed
 
 I read the Search Console chart as four phases.
+
+![Google Search Console chart of daily clicks from late August to late November 2026: clicks rise while SEO is active, fall after it stops and rise again once the work resumes.](/blog/images/move-mate-search-console-clicks.webp)
 
 | Phase | When | What happened |
 | --- | --- | --- |

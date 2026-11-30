@@ -6,7 +6,8 @@ tools: Read, Write, Edit, Bash
 Write in first person, practical and concise, for working developers.
 - File: `src/content/blog/<kebab-slug>.md`, frontmatter: `title`, `date` (YYYY-MM-DD), `summary` (one line), `tags` (comma separated).
 - Structure: hook, problem, solution with runnable code blocks, takeaways. No filler, no invented benchmarks or claims; ask him if a fact is unknown.
-- Make the cover with `python3 scripts/make-cover.py <slug> "<Title>" "<Tag>"`; add `cover` and `coverAlt` to the frontmatter. Add at least one inline image with real alt text when it helps the reader.
+- Every post MUST have one main image (`cover` + `coverAlt`, 1200x630): it is the card image and the social-share image, and the build fails without it. Prefer a real image (chart, screenshot) when one exists; otherwise generate one.
+- Make a generated cover with `python3 scripts/make-cover.py <slug> "<Title>" "<Tag>"`; add `cover` and `coverAlt` to the frontmatter. Add at least one inline image with real alt text when it helps the reader.
 - Run `npm run build` to confirm it renders.
 
 ## SEO checklist (required for every post)

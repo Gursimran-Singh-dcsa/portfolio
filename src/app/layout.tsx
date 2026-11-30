@@ -19,6 +19,7 @@ export const metadata: Metadata = {
 	publisher: 'Gursimran Singh',
 	category: 'technology',
 	manifest: '/manifest.webmanifest',
+	verification: { google: 'w5o3pJT_t7nJt5AzFkRvY0tZAEQGtRidED5sG-6qJJY' },
 	icons: { icon: '/me.ico', apple: '/icons/icon-192.png' },
 	alternates: { canonical: '/', types: { 'application/rss+xml': '/feed.xml' } },
 	robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 } },
