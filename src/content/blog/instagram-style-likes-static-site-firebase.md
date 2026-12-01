@@ -180,11 +180,7 @@ I tested the refusals with `curl` against the live database, not just the happy 
 
 ## What went wrong
 
-The code went in cleanly. The platforms did not. Nearly all the lost time was in vendor consoles and in one display rule. Nothing blocked me and everything was solved in the same session, but these are the three stories worth telling.
-
-### The database was right and the screen still looked broken
-
-After launch, the client reported that the counts were not showing. The data layer had been correct from the first test. The cause was a display rule the assistant and I added: hide the number until a post has at least 5 likes, to avoid an awkward "1". In practice that made a working feature look broken. I changed the threshold to show from 1 and shipped it. The lesson: test what the user sees, not just the data.
+The code went in cleanly. The platforms were where the friction was. Nothing blocked me and everything was solved in the same session, but this is what is worth knowing.
 
 ### Restricting the API key did not do what I assumed
 
@@ -194,9 +190,7 @@ On this project, Firestore data requests were authorised by the security rules, 
 
 ### Smaller friction
 
-- **Wrong Google account.** My browser was signed in to a work-managed account, and Firebase would only offer that company's organisation as the parent. I stopped, did not create the project there, and switched to a separate account.
 - **Permanent choices.** The Firestore location cannot be changed afterwards, and scheduled backups need a paid plan. I chose Sydney, the nearest region to New Zealand, and skipped backups.
-- **A shell quirk, not a Firebase bug.** My rule tests returned 404 instead of 403 because zsh treated `$DOCS:commit` as a modifier and mangled the URL. Writing `${DOCS}:commit` with braces fixed it.
 - **Test data in production.** The tests wrote real documents, so a few harmless test counters with values 0 or 1 are still in the live database, and can be deleted in the console.
 
 ## Pros and cons, honestly
