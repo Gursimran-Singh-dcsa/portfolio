@@ -5,6 +5,15 @@
 <description>Posts by Gursimran Singh on web development, SEO, Claude Code, AWS and Kubernetes.</description>
 <language>en-in</language>
 <item>
+<title>Free Instagram-Style Likes on a Static Site in 170 Lines</title>
+<link>https://gursimran.in/blog/instagram-style-likes-static-site-firebase/</link>
+<guid isPermaLink="true">https://gursimran.in/blog/instagram-style-likes-static-site-firebase/</guid>
+<pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+<description>How I added a free, anonymous Instagram-style like button to a static Next.js site with Firebase Firestore, about 170 lines and no server. Pros, cons and limits.</description>
+<enclosure url="https://gursimran.in/blog/covers/instagram-style-likes-static-site-firebase.png" type="image/png" length="656437" />
+<category>Firebase</category><category>Firestore</category><category>Next.js</category><category>static site</category><category>GitHub Pages</category>
+</item>
+<item>
 <title>Why SEO Is Never Done: A Client Paused and Clicks Fell</title>
 <link>https://gursimran.in/blog/why-seo-is-never-done-client-paused-clicks-fell/</link>
 <guid isPermaLink="true">https://gursimran.in/blog/why-seo-is-never-done-client-paused-clicks-fell/</guid>

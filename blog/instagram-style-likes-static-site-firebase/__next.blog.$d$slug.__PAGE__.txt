@@ -1,0 +1,319 @@
+2:"$Sreact.fragment"
+3:"/_next/static/chunks/21znpy91f83ol.js"
+4:I[39756,["$3"],"default"]
+5:I[37457,["$3"],"default"]
+d:"/_next/static/chunks/18rum9_8y6ydl.js"
+e:I[22016,["$3","$d"],""]
+14:"ViewportBoundary"
+15:I[97367,["$3"],"$14"]
+16:"MetadataBoundary"
+17:I[97367,["$3"],"$16"]
+18:"$Sreact.suspense"
+:HL["/blog/covers/instagram-style-likes-static-site-firebase.png","image",{"fetchPriority":"high"}]
+7:X
+7:C
+8:X
+c:T521,[{"@context":"https://schema.org","@type":"BlogPosting","headline":"Free Instagram-Style Likes on a Static Site in 170 Lines","description":"How I added a free, anonymous Instagram-style like button to a static Next.js site with Firebase Firestore, about 170 lines and no server. Pros, cons and limits.","datePublished":"2026-12-01","dateModified":"2026-12-01","keywords":"Firebase, Firestore, Next.js, static site, GitHub Pages","image":"https://gursimran.in/blog/covers/instagram-style-likes-static-site-firebase.png","wordCount":2998,"inLanguage":"en","url":"https://gursimran.in/blog/instagram-style-likes-static-site-firebase/","mainEntityOfPage":"https://gursimran.in/blog/instagram-style-likes-static-site-firebase/","author":{"@type":"Person","name":"Gursimran Singh","url":"https://gursimran.in"},"publisher":{"@type":"Person","name":"Gursimran Singh","url":"https://gursimran.in"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://gursimran.in/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://gursimran.in/blog/"},{"@type":"ListItem","position":3,"name":"Free Instagram-Style Likes on a Static Site in 170 Lines","item":"https://gursimran.in/blog/instagram-style-likes-static-site-firebase/"}]}]f:T51d1,<p>A client&#39;s website had no backend, no database and a budget of zero, and they wanted an Instagram-style like button whose count is shared between every visitor. I built it with Firebase Firestore&#39;s REST API, one <code>fetch</code> call and about 170 lines of TypeScript, for <strong>USD 0</strong>. This post covers how it works, what went wrong, the honest pros and cons, and when it is (and is not) the right tool.</p>
+<p>The site is <a href="https://movematerelocations.co.nz">Move Mate Relocations</a>, a New Zealand moving company. It is a Next.js project with <code>output: &quot;export&quot;</code>, so every page is plain HTML on GitHub Pages. I did the work in one session with an AI coding assistant, and I&#39;ll say where it helped and where I had to steer.</p>
+<h2>The problem: a static site has nowhere to keep a number</h2>
+<p>The client gave me real photos and a short video from their jobs and wanted them on the site to help search visibility and to show real work. The idea grew into an Instagram-style gallery: round story highlights for each trip, a grid of posts, a page for every post with a share link, and a heart with a visible count.</p>
+<p><img loading="lazy" decoding="async" src="/blog/images/instagram-likes-gallery.jpg" alt="The Move Mate Relocations gallery with round story highlights per trip and a grid of recent job photos."></p>
+<p>The gallery is just HTML. The likes are the interesting part, because a shared counter needs somewhere to live. The requirements were:</p>
+<ul>
+<li><strong>Free.</strong> The client&#39;s budget for this was zero.</li>
+<li><strong>Manageable by a non-expert.</strong> Someone should be able to look at the counts and fix or reset one.</li>
+<li><strong>Front end only.</strong> No server for me to run.</li>
+<li><strong>Feels like Instagram.</strong> Instant response, a count, one like per person per post.</li>
+</ul>
+<h2>Options I considered</h2>
+<p>My first suggestion was a Cloudflare Worker with a D1 (SQLite) database. I then asked for something that needs no code running anywhere on my side, which changed the answer.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Setup</th>
+<th>Catches</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Firebase Firestore (chosen)</td>
+<td data-label="Setup">Create a project, paste two public values into the code. No CLI, no deploy.</td>
+<td data-label="Catches">Google lock-in. The key is public, so the security rules are the only protection.</td>
+</tr>
+<tr>
+<td>Google Sheets + Apps Script</td>
+<td data-label="Setup">A sheet and a script of about 20 lines, deployed as a web app.</td>
+<td data-label="Catches">Slower (about a second per call), daily quotas, no atomic counter without locking.</td>
+</tr>
+<tr>
+<td>Cloudflare Worker + D1</td>
+<td data-label="Setup">Worker code plus a database, deployed with a CLI.</td>
+<td data-label="Catches">Needs a deploy step and an account, so not &quot;everything in the front end&quot;.</td>
+</tr>
+<tr>
+<td>Upstash Redis (REST)</td>
+<td data-label="Setup">Create a database and call its REST API.</td>
+<td data-label="Catches">The token would be exposed in the browser, with weak abuse protection.</td>
+</tr>
+<tr>
+<td>Tiny public counter APIs</td>
+<td data-label="Setup">None.</td>
+<td data-label="Catches">No control, no uptime guarantee, no abuse protection.</td>
+</tr>
+</tbody></table></div>
+<p>Firebase won because it is the only option that needs no code running on my side and still has real access control through security rules. Google Sheets was close on manageability, but Firestore won on speed and on atomic increments.</p>
+<h2>How it works</h2>
+<p>The browser talks straight to Firestore over HTTPS. There is no server of mine in the path.</p>
+<pre><code class="language-text">Visitor&#39;s browser (static HTML + a little JS)
+   |
+   |  1) GET  .../documents/likes            -&gt; every counter, one request
+   |  2) POST .../documents:commit (+1 / -1) -&gt; atomic increment on one counter
+   v
+Firebase Cloud Firestore  &lt;-- SECURITY RULES allow or deny every request
+   |
+   v
+collection &quot;likes&quot;: doc id = post slug, one field &quot;likes&quot; = integer
+</code></pre>
+<p>The data model is one collection called <code>likes</code>, one document per post. The document ID is the post&#39;s URL slug and the document has one integer field, <code>likes</code>. A document is created automatically the first time anyone likes a post, so there is nothing to pre-create.</p>
+<h3>Why the REST API and not the Firebase SDK</h3>
+<p>Firestore exposes a normal HTTPS API. Calling it with <code>fetch</code> meant adding no <code>firebase</code> package at all. The like feature shipped to visitors measured about 5.2 KB raw and 2.2 KB gzipped on the live site. The trade-off is that I hand-wrote the request shapes instead of getting them from a library.</p>
+<h3>Reading every counter in one request</h3>
+<p>A module-level cached promise fetches the whole list once per page, and every like button on the page reads from it, so ten buttons do not make ten requests.</p>
+<pre><code class="language-ts">let countsPromise: Promise&lt;Record&lt;string, number&gt;&gt; | null = null;
+
+export function fetchLikeCounts() {
+  if (!likesEnabled) return Promise.resolve({});
+  if (!countsPromise) {
+    countsPromise = fetch(`${BASE}/${DB}/likes?pageSize=300&amp;key=${FIREBASE_API_KEY}`)
+      .then((r) =&gt; (r.ok ? r.json() : { documents: [] }))
+      .then((json) =&gt; {
+        const out: Record&lt;string, number&gt; = {};
+        for (const d of json.documents ?? []) {
+          const id = String(d.name).split(&quot;/&quot;).pop() as string;
+          out[id] = Number(d.fields?.likes?.integerValue ?? 0);
+        }
+        return out;
+      })
+      .catch(() =&gt; ({}));
+  }
+  return countsPromise;
+}
+</code></pre>
+<h3>The most important design choice: atomic increments</h3>
+<p>A naive like button reads the count, adds one and writes it back. When two people tap at the same moment, one like is lost. Firestore has a server-side increment transform instead: the browser says &quot;add 1&quot; and the server applies it, so concurrent likes both count.</p>
+<pre><code class="language-ts">export async function changeLike(postId: string, delta: 1 | -1) {
+  if (!likesEnabled || !VALID_ID.test(postId)) return false;
+  try {
+    const res = await fetch(`${BASE}/projects/${PROJECT}/databases/(default)/documents:commit?key=${KEY}`, {
+      method: &quot;POST&quot;,
+      headers: { &quot;Content-Type&quot;: &quot;application/json&quot; },
+      body: JSON.stringify({
+        writes: [{
+          transform: {
+            document: `${DB}/likes/${postId}`,
+            fieldTransforms: [{ fieldPath: &quot;likes&quot;, increment: { integerValue: String(delta) } }],
+          },
+        }],
+      }),
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
+</code></pre>
+<p>The transform also creates the document if it does not exist yet. <code>PROJECT</code> and <code>KEY</code> stand for the project&#39;s public config values.</p>
+<h2>Why it feels instant: optimistic UI and localStorage</h2>
+<p>When someone taps the heart, the page never waits for the network:</p>
+<ol>
+<li>The heart fills and the number goes up by one immediately.</li>
+<li>The post&#39;s ID is saved in the browser&#39;s <code>localStorage</code>, so the heart stays filled after a refresh and the same browser can&#39;t like the post twice.</li>
+<li>In the background, one request asks Firestore to add 1 to that post&#39;s counter.</li>
+<li>Unliking does the same with -1 and removes the ID from <code>localStorage</code>.</li>
+<li>If the request fails (offline, blocked), the page does not break and the heart still works locally.</li>
+</ol>
+<pre><code class="language-tsx">const toggle = () =&gt; {
+  const next = !liked;
+  const delta = next ? 1 : -1;
+  setLiked(next);                                  // optimistic UI
+  setCount((c) =&gt; (c === null ? (next ? 1 : null) : Math.max(0, c + delta)));
+  const ids = getLikedPosts().filter((i) =&gt; i !== postId);
+  setLikedPosts(next ? [...ids, postId] : ids);    // remembered per browser
+  changeLike(postId, delta);                       // fire and forget
+};
+</code></pre>
+<p>There are no accounts and no cookies. The only client-side storage is one <code>localStorage</code> key holding a list of post IDs.</p>
+<p><img loading="lazy" decoding="async" src="/blog/images/instagram-likes-post-mobile.jpg" alt="An Instagram-style post page on a phone with a heart, comment and share icons under a job photo."></p>
+<h2>The security rules are the lock</h2>
+<p>A Firebase web API key is not a secret. It identifies the project and is embedded in the page, so anyone can copy it. That is by design: the security rules, not the key, are the protection. The rules are 19 lines:</p>
+<pre><code class="language-text">rules_version = &#39;2&#39;;
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /likes/{postId} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly([&#39;likes&#39;])
+                    &amp;&amp; request.resource.data.likes == 1;
+      allow update: if request.resource.data.keys().hasOnly([&#39;likes&#39;])
+                    &amp;&amp; request.resource.data.likes &gt;= 0
+                    &amp;&amp; request.resource.data.likes &lt;= 100000
+                    &amp;&amp; (request.resource.data.likes - resource.data.likes) in [-1, 1];
+      allow delete: if false;
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}
+</code></pre>
+<p>In plain English: anyone may read the counters. A write may only touch the <code>likes</code> field and may only move it by exactly +1 or -1. A new counter can only start at 1. The value stays between 0 and 100,000. Nobody can delete anything, and every other path in the database is closed.</p>
+<p>I tested the refusals with <code>curl</code> against the live database, not just the happy path:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Expected</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Read the likes collection (empty)</td>
+<td data-label="Expected">200, empty</td>
+<td data-label="Result">Passed</td>
+</tr>
+<tr>
+<td>Request +5 on a new counter</td>
+<td data-label="Expected">Refused</td>
+<td data-label="Result">Passed (403)</td>
+</tr>
+<tr>
+<td>Request -1 on a new counter</td>
+<td data-label="Expected">Refused</td>
+<td data-label="Result">Passed (403)</td>
+</tr>
+<tr>
+<td>Write an extra field</td>
+<td data-label="Expected">Refused</td>
+<td data-label="Result">Passed (403)</td>
+</tr>
+<tr>
+<td>Read a different collection</td>
+<td data-label="Expected">Refused</td>
+<td data-label="Result">Passed (403)</td>
+</tr>
+<tr>
+<td>Real like from the local site</td>
+<td data-label="Expected">Document created with 1</td>
+<td data-label="Result">Passed</td>
+</tr>
+<tr>
+<td>Real unlike</td>
+<td data-label="Expected">Counter back to 0</td>
+<td data-label="Result">Passed</td>
+</tr>
+</tbody></table></div>
+<h2>What went wrong</h2>
+<p>The code went in cleanly. The platforms did not. Nearly all the lost time was in vendor consoles and in one display rule. Nothing blocked me and everything was solved in the same session, but these are the three stories worth telling.</p>
+<h3>The database was right and the screen still looked broken</h3>
+<p>After launch, the client reported that the counts were not showing. The data layer had been correct from the first test. The cause was a display rule the assistant and I added: hide the number until a post has at least 5 likes, to avoid an awkward &quot;1&quot;. In practice that made a working feature look broken. I changed the threshold to show from 1 and shipped it. The lesson: test what the user sees, not just the data.</p>
+<h3>Restricting the API key did not do what I assumed</h3>
+<p>In Google Cloud I restricted the key to my website&#39;s referrers and cut its allowed APIs from 25 to just Cloud Firestore. Then I tested it. A request to a different Google API without an allowed referrer was refused with a 403, so the restriction was live. But a Firestore read with a foreign <code>Referer</code> header still succeeded, including minutes after saving.</p>
+<p>On this project, Firestore data requests were authorised by the security rules, not by the key&#39;s website restriction. I have not confirmed whether that is documented behaviour for every setup, so treat it as my observation. The practical lesson is to restrict the key anyway, because it stops the key being reused for other Google APIs, but to treat the rules as the real gate.</p>
+<h3>Smaller friction</h3>
+<ul>
+<li><strong>Wrong Google account.</strong> My browser was signed in to a work-managed account, and Firebase would only offer that company&#39;s organisation as the parent. I stopped, did not create the project there, and switched to a separate account.</li>
+<li><strong>Permanent choices.</strong> The Firestore location cannot be changed afterwards, and scheduled backups need a paid plan. I chose Sydney, the nearest region to New Zealand, and skipped backups.</li>
+<li><strong>A shell quirk, not a Firebase bug.</strong> My rule tests returned 404 instead of 403 because zsh treated <code>$DOCS:commit</code> as a modifier and mangled the URL. Writing <code>${DOCS}:commit</code> with braces fixed it.</li>
+<li><strong>Test data in production.</strong> The tests wrote real documents, so a few harmless test counters with values 0 or 1 are still in the live database, and can be deleted in the console.</li>
+</ul>
+<h2>Pros and cons, honestly</h2>
+<h3>Pros</h3>
+<ul>
+<li><strong>Genuinely free at small scale.</strong> No card, no server and nothing to keep running.</li>
+<li><strong>Tiny.</strong> About 170 lines of application code and 19 lines of rules, about 2.2 KB gzipped, with no SDK dependency.</li>
+<li><strong>Correct under concurrency</strong> thanks to server-side atomic increments.</li>
+<li><strong>Instant-feeling</strong> because of optimistic updates.</li>
+<li><strong>Anonymous and light on privacy.</strong> No accounts, no cookies, and the database holds only a post ID and a total.</li>
+<li><strong>Fits a static site.</strong> Everything is front end and hosting stays on GitHub Pages.</li>
+<li><strong>Manageable.</strong> Counts can be viewed, edited or reset in the Firebase console by a non-developer.</li>
+<li><strong>Portable.</strong> All the backend knowledge lives in one file, so swapping Firebase for another store means rewriting that file only.</li>
+<li><strong>Degrades gracefully.</strong> If Firebase is down or unconfigured, the site and the button still work locally.</li>
+</ul>
+<h3>Cons</h3>
+<ul>
+<li><strong>One like per person is a soft rule.</strong> It is enforced only in the browser. Clearing site data, using a private window or another device allows another like, and a script can inflate a count.</li>
+<li><strong>No rate limiting or bot protection.</strong> The rules cap a single request, not how many requests one person sends. Unlikes can be scripted too, down to 0.</li>
+<li><strong>Vendor lock-in.</strong> It depends on Google, and free-tier limits and terms can change.</li>
+<li><strong>The public key looks alarming</strong> to people unfamiliar with Firebase. The safety is entirely in the rules, so a rules mistake is a real vulnerability.</li>
+<li><strong>Reads scale with traffic.</strong> Each page view that shows likes fetches the counters.</li>
+<li><strong>Counts load after the page</strong>, so there can be a brief moment with no number, and counts do not help SEO because they are not in the HTML.</li>
+<li><strong>Rules are not deployed from the repository automatically.</strong> I published them by hand in the console, so the repo and the live rules can drift. The Firebase CLI could automate this.</li>
+<li><strong>A privacy disclosure is required.</strong> The browser talks to Google directly, so Google receives the visitor&#39;s IP address and browser details.</li>
+</ul>
+<h2>Costs and limits</h2>
+<p>I spent USD 0. The free Spark plan needs no billing account. A free-trial promotion banner appeared in Google Cloud and I ignored it, because nothing paid was needed.</p>
+<p>Firestore counts every document returned by a list request as one read. With 12 posts that have counters, one page view that mounts a like button costs up to 12 reads. If the free tier allows about 50,000 reads a day, that is roughly 4,000 views a day before the quota runs out. That is a calculation, not a measurement, and I took the quota from general knowledge, so <strong>check the current Firebase pricing page before relying on it.</strong> I also did not measure behaviour under load or the effect on page-speed scores.</p>
+<p>If traffic grew, the fixes are known: keep one aggregate document with all the counts (one read instead of N), cache the list, or move to a paid plan.</p>
+<h2>Privacy</h2>
+<p>This is not legal advice, only what the feature does. The database stores a post identifier and a total, with nothing linking a like to a person. The browser stores a list of liked post IDs in <code>localStorage</code>, which is not a cookie and is not sent to me. Because the browser calls Google directly, Google receives technical information such as the IP address. The database region is Sydney, so Google may process data outside New Zealand. I added a &quot;Likes and Sharing&quot; section to the site&#39;s privacy policy that says exactly this.</p>
+<h2>Is this the right tool? Justifying the use case</h2>
+<p>It is a good fit when all of these are true:</p>
+<ul>
+<li><strong>The site is static and there is no backend budget.</strong> You want shared state without running a server.</li>
+<li><strong>A like is social proof, not a vote.</strong> Nothing important depends on the exact number.</li>
+<li><strong>Occasional inflation is acceptable.</strong> A small business gallery where nobody has a reason to attack a counter fits.</li>
+<li><strong>You want something a non-developer can manage</strong> from a console.</li>
+</ul>
+<p>It is the wrong tool when:</p>
+<ul>
+<li><strong>Likes carry money, reputation or voting weight.</strong></li>
+<li><strong>One-person-one-vote must be guaranteed.</strong> That needs real sign-in, so use authenticated users.</li>
+<li><strong>You expect high traffic or hostile users.</strong> Add App Check or a rate-limiting proxy first.</li>
+</ul>
+<p>For a moving company&#39;s photo gallery, the trade-off is clearly worth it. The cost is zero, the maintenance is zero, and the worst realistic outcome is that someone inflates a heart count.</p>
+<h2>What I would improve next</h2>
+<ul>
+<li>Add Firebase App Check to reduce scripted abuse.</li>
+<li>Put a thin rate-limiting proxy, for example an edge function, in front of the write call.</li>
+<li>Store one aggregate counts document to cut reads, and add short caching.</li>
+<li>Deploy the rules from the repository with the Firebase CLI in CI so repo and live rules cannot drift.</li>
+<li>Add authentication if one like per person must be real.</li>
+<li>Clean up the test documents.</li>
+</ul>
+<h2>Lessons</h2>
+<ul>
+<li>On a static site, the question is not &quot;how do I run a server&quot; but &quot;what is the smallest thing that can safely hold a number&quot;. Managed databases with rules fit that gap.</li>
+<li>Rules are the product. Spend the effort on the rules and on testing refusals, not on hiding the key.</li>
+<li>Use atomic server-side operations for counters, and never read-modify-write from the client.</li>
+<li>Optimistic UI makes a free, slightly slow backend feel instant.</li>
+<li>Test assumptions about security controls instead of trusting them.</li>
+</ul>
+<h2>FAQ</h2>
+<h3>Can a static website have a like button without a backend?</h3>
+<p>Yes. Keep the count in a managed database such as Firebase Firestore, call its REST API from the browser, and let security rules decide what a stranger may write. You run no server.</p>
+<h3>Is Firebase free for a like counter?</h3>
+<p>On the Spark plan I paid nothing and needed no billing account. Quotas and terms change, so check the current Firebase pricing page before relying on a specific limit.</p>
+<h3>Is it safe to expose a Firebase API key in the browser?</h3>
+<p>A Firebase web API key is not a secret by design, because it only identifies the project. Your Firestore security rules are what protect the data, so test them by trying to break them.</p>
+<h3>Can people cheat by liking a post many times?</h3>
+<p>Yes, anyone willing to script requests can. The one-like-per-person rule lives in the browser&#39;s <code>localStorage</code>, and the rules only cap each request at +1 or -1. For a small gallery that is acceptable. For anything that carries trust or money, it is not.</p>
+<p>If you want a static site with features like this, <a href="https://gursimran.in/#contact">get in touch</a> or see <a href="https://gursimran.in/#work">my other work</a>.</p>
+b:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[[["$","main",null,{"className":"mx-auto max-w-3xl px-5 pt-28 pb-16 sm:pt-32 sm:pb-24","children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$c"}}],["$","nav",null,{"aria-label":"Breadcrumb","className":"text-sm text-slate-500","children":[["$","$Le",null,{"href":"/","className":"hover:text-primary","children":"Home"}]," / ",["$","$Le",null,{"href":"/blog/","className":"hover:text-primary","children":"Blog"}]]}],["$","article",null,{"children":[["$","header",null,{"className":"mt-8","children":[["$","p",null,{"className":"text-sm font-medium text-primary","children":[["$","time",null,{"dateTime":"2026-12-01","children":"1 Dec 2026"}]," · ",15," min read"]}],["$","h1",null,{"className":"mt-2 font-display text-3xl font-bold leading-tight text-navy sm:text-5xl","children":"Free Instagram-Style Likes on a Static Site in 170 Lines"}],["$","p",null,{"className":"mt-4 text-lg text-slate-600","children":["By ",["$","span",null,{"className":"font-medium text-navy","children":"Gursimran Singh"}]]}]]}],["$","img",null,{"src":"/blog/covers/instagram-style-likes-static-site-firebase.png","alt":"The Move Mate Relocations gallery with story highlights and a grid of job photos, next to an Instagram-style post page with a heart like button on a phone","width":1200,"height":630,"fetchPriority":"high","className":"mt-8 w-full rounded-2xl border border-slate-200 shadow-sm"}],["$","div",null,{"className":"prose prose-lg mt-10 max-w-none prose-headings:font-display prose-headings:text-navy prose-a:text-primary prose-code:text-primary prose-img:rounded-2xl prose-img:border prose-img:border-slate-200 prose-pre:bg-navy prose-pre:text-white [&_pre_code]:bg-transparent [&_pre_code]:text-white","dangerouslySetInnerHTML":{"__html":"$f"}}]]}]]}],"$L10"],["$L11"],"$L12"]}],"p":"$@13","v":null,"s":"$8"}}]]
+9:[["children",{"s":{"n":"slug","t":"d","k":"instagram-style-likes-static-site-firebase","s":[]},"h":65632,"d":{"r":["$","$2","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@a","v":"$7","s":"$8"},"c":"$Qb"}]]
+1:[["children",{"s":"blog","h":131136,"d":{"r":["$","$2","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@6","v":"$7","s":"$8"},"c":"$Q9"}]]
+0:{"t":{"t":{"s":"","h":131088,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L15",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#0b1f3a"}]]}],["$","$L17",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$18",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Free Instagram-Style Likes on a Static Site in 170 Lines"}],["$","meta","1",{"name":"description","content":"How I added a free, anonymous Instagram-style like button to a static Next.js site with Firebase Firestore, about 170 lines and no server. Pros, cons and limits."}],["$","meta","2",{"name":"application-name","content":"Gursimran Singh"}],["$","link","3",{"rel":"author","href":"https://gursimran.in"}],["$","meta","4",{"name":"author","content":"Gursimran Singh"}],["$","link","5",{"rel":"manifest","href":"/manifest.webmanifest"}],["$","meta","6",{"name":"keywords","content":"Firebase,Firestore,Next.js,static site,GitHub Pages"}],["$","meta","7",{"name":"creator","content":"Gursimran Singh"}],["$","meta","8",{"name":"publisher","content":"Gursimran Singh"}],["$","meta","9",{"name":"robots","content":"index, follow"}],["$","meta","10",{"name":"googlebot","content":"index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"}],["$","meta","11",{"name":"category","content":"technology"}],["$","meta","12",{"name":"geo.region","content":"IN-CH"}],["$","meta","13",{"name":"geo.placename","content":"Chandigarh, Ambala"}],["$","meta","14",{"name":"geo.country","content":"IN"}],["$","link","15",{"rel":"canonical","href":"https://gursimran.in/blog/instagram-style-likes-static-site-firebase/"}],["$","link","16",{"rel":"alternate","type":"application/rss+xml","href":"https://gursimran.in/feed.xml"}],["$","meta","17",{"name":"google-site-verification","content":"w5o3pJT_t7nJt5AzFkRvY0tZAEQGtRidED5sG-6qJJY"}],["$","meta","18",{"property":"og:title","content":"Free Instagram-Style Likes on a Static Site in 170 Lines"}],["$","meta","19",{"property":"og:description","content":"How I added a free, anonymous Instagram-style like button to a static Next.js site with Firebase Firestore, about 170 lines and no server. Pros, cons and limits."}],["$","meta","20",{"property":"og:url","content":"https://gursimran.in/blog/instagram-style-likes-static-site-firebase/"}],["$","meta","21",{"property":"og:site_name","content":"Gursimran Singh"}],["$","meta","22",{"property":"og:locale","content":"en_IN"}],["$","meta","23",{"property":"og:image","content":"https://gursimran.in/blog/covers/instagram-style-likes-static-site-firebase.png"}],["$","meta","24",{"property":"og:image:width","content":"1200"}],["$","meta","25",{"property":"og:image:height","content":"630"}],["$","meta","26",{"property":"og:image:alt","content":"The Move Mate Relocations gallery with story highlights and a grid of job photos, next to an Instagram-style post page with a heart like button on a phone"}],["$","meta","27",{"property":"og:type","content":"article"}],["$","meta","28",{"property":"article:published_time","content":"2026-12-01"}],["$","meta","29",{"property":"article:author","content":"Gursimran Singh"}],["$","meta","30",{"property":"article:tag","content":"Firebase"}],["$","meta","31",{"property":"article:tag","content":"Firestore"}],["$","meta","32",{"property":"article:tag","content":"Next.js"}],["$","meta","33",{"property":"article:tag","content":"static site"}],["$","meta","34",{"property":"article:tag","content":"GitHub Pages"}],["$","meta","35",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","36",{"name":"twitter:title","content":"Free Instagram-Style Likes on a Static Site in 170 Lines"}],["$","meta","37",{"name":"twitter:description","content":"How I added a free, anonymous Instagram-style like button to a static Next.js site with Firebase Firestore, about 170 lines and no server. Pros, cons and limits."}],["$","meta","38",{"name":"twitter:image","content":"https://gursimran.in/blog/covers/instagram-style-likes-static-site-firebase.png"}],["$","meta","39",{"name":"twitter:image:alt","content":"The Move Mate Relocations gallery with story highlights and a grid of job photos, next to an Instagram-style post page with a heart like button on a phone"}],"$L19","$L1a","$L1b"]}]}],null]}],null]}],"p":"$@1c","v":null,"s":"$8"}},"a":"$@1d","u":"$@1e","b":"wTSYDYZV81-C7dSVSMl_c"}
+1f:I[75854,["$3","$d"],"Contact"]
+20:I[97367,["$3"],"OutletBoundary"]
+22:I[27201,["$3"],"IconMark"]
+10:["$","$L1f",null,{}]
+11:["$","script","script-0",{"src":"/_next/static/chunks/18rum9_8y6ydl.js","async":true}]
+12:["$","$L20",null,{"children":["$","$18",null,{"name":"Next.MetadataOutlet","children":"$@21"}]}]
+19:["$","link","40",{"rel":"icon","href":"/me.ico"}]
+1a:["$","link","41",{"rel":"apple-touch-icon","href":"/icons/icon-192.png"}]
+1b:["$","$L22","42",{}]
+1e:true
+8:300
+21:null
+8:C
+1d:0
+a:"$undefined"
+6:"$undefined"
+1c:"$undefined"
+13:"$undefined"

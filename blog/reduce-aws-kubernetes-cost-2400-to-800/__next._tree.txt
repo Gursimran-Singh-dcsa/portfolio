@@ -1,7 +1,7 @@
-:HL["/_next/static/chunks/2_-4fst8yh--a.css","style"]
+:HL["/_next/static/chunks/3wveu7xe2griv.css","style"]
 :HL["https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap","style"]
 :HL["/blog/covers/reduce-aws-kubernetes-cost-2400-to-800.png","image",{"fetchPriority":"high"}]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"reduce-aws-kubernetes-cost-2400-to-800","s":[]},"h":65632,"c":"$Q3"}]]
 1:[["children",{"s":"blog","h":131136,"c":"$Q2"}]]
-0:{"b":"YGfTiiWbJmMdEsYCE--qc","t":{"t":{"s":"","h":131088,"c":"$Q1"}}}
+0:{"b":"wTSYDYZV81-C7dSVSMl_c","t":{"t":{"s":"","h":131088,"c":"$Q1"}}}
