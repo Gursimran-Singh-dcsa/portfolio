@@ -91,6 +91,7 @@ if __name__ == "__main__":
     devices("building-gadgetsimplify-with-claude-code", P + "gadgetsimplify-desktop.jpg", P + "gadgetsimplify-mobile.jpg")
     devices("hamilton-furniture-movers-seo-case-study", P + "movemate-desktop.jpg", P + "movemate-mobile.jpg")
     devices("google-adsense-rejected-thin-content-eeat-lessons", P + "pharmacistnotes-desktop.jpg", P + "pharmacistnotes-mobile.jpg")
+    devices("instagram-style-likes-static-site-firebase", "public/blog/images/instagram-likes-gallery.jpg", "public/blog/images/instagram-likes-post-mobile.jpg")
     stat_card("unit-testing-react-app-with-ai-claude-code")
     crop_diagram("reduce-aws-kubernetes-cost-2400-to-800", "public/blog/images/aws-before-after.png")
     print("ok")
