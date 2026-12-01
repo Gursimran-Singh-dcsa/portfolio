@@ -3,4 +3,4 @@
 :HL["/profile.png","image",{"fetchPriority":"high"}]
 :HL["/certs/claude-architect.png","image"]
 1:[["children",{"s":"__PAGE__","h":128}]]
-0:{"b":"3_bmRCeo8ZxwBftoITdJx","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"moqBzFRoHxCt1PgPpuOfG","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
