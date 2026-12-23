@@ -77,7 +77,7 @@ export const Hero = () => (
 				<Card tone="glass" padding="lg" className="h-full backdrop-blur">
 					<h2 className="font-display text-2xl font-bold text-white">About me</h2>
 					<p className="mt-4 leading-relaxed text-slate-300">
-						I'm a senior software engineer from Ambala, based in Chandigarh. Over 7+ years I've delivered high-traffic web applications across media, logistics, recruitment and digital marketing, and I now build AI-powered products with OpenAI APIs, RAG, vector search and function calling. I care about performance, accessibility and code that's easy to maintain. Outside software, I hold a Diploma in Pharmacy (D.Pharm) and interned at the District Hospital, Ambala City (Sept 2025 – Feb 2026), and I run a health-information site, Pharmacist Notes.
+						I'm a senior software engineer from Ambala, based in Chandigarh. Over 8 years I've delivered high-traffic web applications across media, logistics, recruitment and digital marketing, and I now build AI-powered products with OpenAI APIs, RAG, vector search and function calling. I care about performance, accessibility and code that's easy to maintain. Outside software, I hold a Diploma in Pharmacy (D.Pharm) and interned at the District Hospital, Ambala City (Sept 2025 – Feb 2026), and I run a health-information site, Pharmacist Notes.
 					</p>
 				</Card>
 			</Reveal>

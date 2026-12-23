@@ -4,7 +4,7 @@ export const PHONE_DISPLAY = '+91 89508 48075';
 export const profile = {
 	name: 'Gursimran Singh',
 	role: 'Full Stack Developer',
-	tagline: '7+ years building scalable web applications, from pixel-perfect interfaces to resilient APIs and AI-powered products.',
+	tagline: '8 years building scalable web applications, from pixel-perfect interfaces to resilient APIs and AI-powered products.',
 	location: 'Chandigarh, India',
 	company: 'Trantor Software',
 	resume: '/Resume.pdf',
@@ -231,7 +231,7 @@ export const courses: { provider: string; items: string[] }[] = [
 
 export const seo = {
 	title: 'Gursimran Singh | Senior Full Stack & AI Engineer',
-	description: 'Senior Software Engineer with 7+ years of experience building scalable web applications, AI-powered products, React, Node.js and modern cloud solutions. Based in Ambala, India.',
+	description: 'Senior Software Engineer with 8 years of experience building scalable web applications, AI-powered products, React, Node.js and modern cloud solutions. Based in Ambala, India.',
 	// Target searches: the name, name + place, name + role, name + employer, and local/business intent.
 	keywords: [
 		'Gursimran Singh',
